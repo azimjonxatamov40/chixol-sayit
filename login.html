@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iSharlotka Profil</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+      color:var(--text);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:15px 50px;
+      background:var(--surface);
+      box-shadow:var(--shadow);
+    }
+
+    .logo{
+      color:var(--primary);
+      font-weight:bold;
+      font-size:22px;
+    }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:var(--text);
+    }
+
+    .container{
+      background:var(--surface);
+      margin:30px 50px;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+
+    .login{
+      max-width:350px;
+      margin:auto;
+      text-align:center;
+    }
+
+    .login h2{
+      margin-bottom:15px;
+    }
+
+    .login input{
+      width:100%;
+      padding:10px;
+      margin:8px 0;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:var(--surface-soft);
+      color:var(--text);
+    }
+
+    .login input.error{
+      border-color:#d64545;
+    }
+
+    .login button{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .login button:disabled{
+      background:#8d96a7;
+      cursor:not-allowed;
+    }
+
+    .profile{
+      display:none;
+    }
+
+    .profile h2{
+      margin-bottom:20px;
+    }
+
+    .profile-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .box{
+      border-bottom:1px solid var(--border);
+      padding:10px 0;
+    }
+
+    .label{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .value{
+      margin-top:5px;
+      font-weight:bold;
+    }
+
+    .address{
+      margin-top:20px;
+      padding:15px;
+      background:var(--surface-soft);
+      border-radius:10px;
+    }
+
+    .btn{
+      margin-top:15px;
+      padding:10px 15px;
+      border:none;
+      border-radius:8px;
+      background:var(--primary);
+      color:#fff;
+      cursor:pointer;
+    }
+
+    .logout{
+      background:#d64545;
+      margin-left:10px;
+    }
+
+    .footer{
+      background:var(--footer-bg);
+      color:var(--footer-text);
+      margin-top:40px;
+    }
+
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      padding:40px 50px;
+      gap:30px;
+      flex-wrap:wrap;
+    }
+
+    .footer-left{
+      max-width:300px;
+    }
+
+    .footer-left p{
+      margin-top:10px;
+      font-size:14px;
+      color:var(--footer-muted);
+    }
+
+    .footer-subscribe p{
+      margin-bottom:10px;
+      color:var(--footer-muted);
+    }
+
+    .subscribe-box{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .subscribe-box input{
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      width:200px;
+      background:var(--surface);
+      color:var(--text);
+    }
+
+    .subscribe-box button{
+      padding:10px 15px;
+      border:none;
+      border-radius:8px;
+      background:var(--primary);
+      color:#fff;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .subscribe-box button:hover{
+      background:var(--primary-dark);
+    }
+
+    .footer-social .icons{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .footer-social span{
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    .footer-links{
+      padding:15px 50px;
+      border-top:1px solid rgba(255,255,255,0.12);
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      color:var(--footer-muted);
+    }
+
+    .footer-bottom{
+      text-align:center;
+      padding:15px;
+      background:var(--footer-bg-soft);
+      font-size:14px;
+      color:var(--footer-bottom-text);
+    }
+
+    @media (max-width:800px){
+      .header{
+        padding:18px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .container{
+        margin:24px 20px;
+      }
+
+      .profile-grid{
+        grid-template-columns:1fr;
+      }
+
+      .footer-top,
+      .footer-links{
+        padding-left:20px;
+        padding-right:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">iSharlotka</div>
+    <div class="header-actions">
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Temani almashtirish">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <span data-theme-label>Temnaya tema</span>
+      </button>
+      <nav>
+        <a href="index.html">Bosh sahifa</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="login" id="login">
+      <h2>Kirish</h2>
+      <input type="text" id="name" placeholder="Ismingiz">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="address" placeholder="Manzil">
+      <button id="loginBtn" onclick="login()" disabled>Kirish</button>
+    </div>
+
+    <div class="profile" id="profile">
+      <h2>Shaxsiy kabinet</h2>
+
+      <div class="profile-grid">
+        <div class="box">
+          <div class="label">Ism</div>
+          <div class="value" id="p-name"></div>
+        </div>
+
+        <div class="box">
+          <div class="label">Email</div>
+          <div class="value" id="p-email"></div>
+        </div>
+
+        <div class="box">
+          <div class="label">Manzil</div>
+          <div class="value" id="p-address"></div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="logout()">Chiqish</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-left">
+        <h2 class="logo">iSharlotka</h2>
+        <p>
+          Biz telefonlar uchun zamonaviy g'iloflar va aksessuarlar sotamiz.
+          Eng sifatli mahsulotlar faqat bizda.
+        </p>
+      </div>
+
+      <div class="footer-subscribe">
+        <p>Chegirmalar uchun obuna bo'ling</p>
+        <div class="subscribe-box">
+          <input type="text" placeholder="Email kiriting">
+          <button>Obuna</button>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <p>Biz bilan aloqa:</p>
+        <div class="icons">
+          <span>Telegram</span>
+          <span>Instagram</span>
+          <span>YouTube</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <span>Apple</span>
+      <span>Samsung</span>
+      <span>Xiaomi</span>
+      <span>Huawei</span>
+      <span>Honor</span>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 iSharlotka. Barcha huquqlar himoyalangan.
+    </div>
+  </footer>
+
+  <script>
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const addressInput = document.getElementById("address");
+    const btn = document.getElementById("loginBtn");
+
+    function isValidEmail(email){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function checkInputs(){
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const address = addressInput.value.trim();
+
+      btn.disabled = !(name && email && address && isValidEmail(email));
+    }
+
+    nameInput.addEventListener("input", checkInputs);
+    emailInput.addEventListener("input", checkInputs);
+    addressInput.addEventListener("input", checkInputs);
+
+    function login(){
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const address = addressInput.value.trim();
+
+      if(!isValidEmail(email)){
+        alert("Email noto'g'ri");
+        return;
+      }
+
+      const user = { name, email, address };
+      localStorage.setItem("user", JSON.stringify(user));
+      showProfile(user);
+    }
+
+    function showProfile(user){
+      document.getElementById("login").style.display = "none";
+      document.getElementById("profile").style.display = "block";
+      document.getElementById("p-name").innerText = user.name;
+      document.getElementById("p-email").innerText = user.email;
+      document.getElementById("p-address").innerText = user.address;
+    }
+
+    window.onload = function(){
+      const saved = localStorage.getItem("user");
+      if(saved){
+        showProfile(JSON.parse(saved));
+      }
+    };
+
+    function logout(){
+      localStorage.removeItem("user");
+      location.reload();
+    }
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

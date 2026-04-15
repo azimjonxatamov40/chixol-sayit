@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahsulot</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      font-family:Arial, sans-serif;
+      background:linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+      color:var(--text);
+      margin:0;
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:15px 50px;
+      background:var(--surface);
+      box-shadow:var(--shadow);
+    }
+
+    .logo{
+      color:var(--primary);
+      font-weight:bold;
+      font-size:20px;
+    }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .back-link{
+      color:var(--text);
+      text-decoration:none;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      background:var(--surface);
+      padding:30px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+
+    .product{
+      display:flex;
+      gap:40px;
+      align-items:flex-start;
+    }
+
+    .gallery{
+      display:flex;
+      gap:15px;
+    }
+
+    .thumbs{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .thumbs img{
+      width:70px;
+      height:70px;
+      object-fit:cover;
+      cursor:pointer;
+      border-radius:8px;
+      background:var(--surface-soft);
+      border:1px solid var(--border);
+    }
+
+    .main-img img{
+      width:350px;
+      height:350px;
+      object-fit:contain;
+      background:var(--surface-soft);
+      border-radius:14px;
+    }
+
+    .price{
+      font-size:24px;
+      color:var(--primary);
+      margin:12px 0;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:12px 16px;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .related{
+      margin-top:50px;
+    }
+
+    .products{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .card{
+      width:180px;
+      background:var(--surface-soft);
+      padding:10px;
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      color:var(--text);
+    }
+
+    .card img{
+      width:100%;
+      height:140px;
+      object-fit:contain;
+    }
+
+    .footer{
+      background:var(--footer-bg);
+      color:var(--footer-text);
+      margin-top:30px;
+      border-radius:24px 24px 0 0;
+      overflow:hidden;
+    }
+
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      padding:40px 50px;
+      flex-wrap:wrap;
+    }
+
+    .footer-top p{
+      color:var(--footer-muted);
+    }
+
+    .footer-bottom{
+      text-align:center;
+      padding:15px;
+      background:var(--footer-bg-soft);
+      font-size:14px;
+      color:var(--footer-bottom-text);
+    }
+
+    @media (max-width:900px){
+      .header{
+        padding:18px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .container{
+        margin:24px 20px;
+      }
+
+      .product{
+        flex-direction:column;
+      }
+
+      .gallery{
+        flex-direction:column-reverse;
+      }
+
+      .thumbs{
+        flex-direction:row;
+        flex-wrap:wrap;
+      }
+
+      .main-img img{
+        width:100%;
+        max-width:350px;
+        height:auto;
+      }
+
+      .footer-top{
+        padding:28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">iSharlotka</div>
+    <div class="header-actions">
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Temani almashtirish">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <span data-theme-label>Temnaya tema</span>
+      </button>
+      <a class="back-link" href="index.html">Ortga</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="product">
+      <div class="gallery">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="main-img">
+          <img id="mainImage" alt="Mahsulot rasmi">
+        </div>
+      </div>
+
+      <div>
+        <h2 id="title"></h2>
+        <div class="price" id="price"></div>
+        <p>
+          Model: iPhone 13 / 14 / 15 <br>
+          Material: Silikon <br>
+          Kolleksiya: Premium Case
+        </p>
+        <button class="btn" onclick="addToCart()">Savatga</button>
+      </div>
+    </div>
+
+    <div class="related">
+      <h3 onclick="goCatalog()" style="cursor:pointer;">Yana chexollar</h3>
+      <div class="products" id="related"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <h2>iSharlotka</h2>
+          <p>Telefon aksessuarlari do'koni</p>
+        </div>
+
+        <div>
+          <h4>Bo'limlar</h4>
+          <p>Katalog</p>
+          <p>Savat</p>
+          <p>Kirish</p>
+        </div>
+
+        <div>
+          <h4>Aloqa</h4>
+          <p>+998 90 123 45 67</p>
+          <p>info@isharlotka.uz</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 iSharlotka. Barcha huquqlar himoyalangan</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = String(params.get("id"));
+    let currentProduct = null;
+
+    fetch("https://69dcbf6d84f912a264041ae8.mockapi.io/projekt")
+      .then((res) => res.json())
+      .then((data) => {
+        const product = data.find((item) => String(item.id) === id);
+
+        if(!product){
+          alert("Mahsulot topilmadi");
+          return;
+        }
+
+        currentProduct = product;
+
+        const image = product.image || "https://via.placeholder.com/300";
+        document.getElementById("title").innerText = product.name;
+        document.getElementById("price").innerText = Number(product.price).toLocaleString("uz-UZ") + " so'm";
+        document.getElementById("mainImage").src = image;
+
+        const thumbs = document.getElementById("thumbs");
+        thumbs.innerHTML = "";
+
+        for(let index = 0; index < 4; index += 1){
+          const img = document.createElement("img");
+          img.src = image;
+          img.alt = product.name;
+          img.onclick = () => {
+            document.getElementById("mainImage").src = img.src;
+          };
+          thumbs.appendChild(img);
+        }
+
+        const related = document.getElementById("related");
+        related.innerHTML = "";
+
+        data
+          .filter((item) => item.type === "case")
+          .slice(0, 6)
+          .forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <img src="${item.image}" alt="${item.name}">
+              <p>${item.name}</p>
+              <p>${Number(item.price).toLocaleString("uz-UZ")} so'm</p>
+            `;
+
+            card.onclick = () => {
+              window.location.href = "karta.html?id=" + item.id;
+            };
+
+            related.appendChild(card);
+          });
+      });
+
+    function addToCart(){
+      if(!currentProduct){
+        alert("Mahsulot yuklanmagan");
+        return;
+      }
+
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const productId = String(currentProduct.id);
+      const existing = cart.find((item) => String(item.id) === productId);
+
+      if(existing){
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({
+          id: productId,
+          name: currentProduct.name,
+          price: Number(currentProduct.price),
+          image: currentProduct.image,
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Savatga qo'shildi");
+    }
+
+    function goCatalog(){
+      window.location.href = "catalog.html";
+    }
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

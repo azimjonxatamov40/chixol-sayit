@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iSharlotka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <p>Mahsulot savatga muvaffaqiyatli qo'shildi.</p>
+      <button type="button" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+
+  <header class="header page-shell">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">iSharlotka</span>
+      <span class="logo-note">Telefon chexollari va aksessuarlar</span>
+    </a>
+
+    <div class="search">
+      <label class="search-box" for="homeSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="homeSearch" type="text" placeholder="Chexol yoki model bo'yicha qidiring">
+      </label>
+    </div>
+
+    <nav class="nav">
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Temani almashtirish">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <span data-theme-label>Temnaya tema</span>
+      </button>
+      <a class="nav-link" href="catalog.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        <span>Katalog</span>
+      </a>
+      <a class="nav-link" href="cart.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+          <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H7"></path>
+        </svg>
+        <span>Savat</span>
+      </a>
+      <a class="nav-link" href="login.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <path d="M10 17l5-5-5-5"></path>
+          <path d="M15 12H3"></path>
+        </svg>
+        <span>Kirish</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Yangi kolleksiya 2026</div>
+        <h1>Telefoningiz uchun <span>mos chexol</span>ni tez toping</h1>
+        <p>
+          iSharlotka sahifasida Apple, Samsung, Xiaomi va boshqa modellarga mos,
+          zamonaviy hamda himoyasi kuchli chexollarni bir joyda ko'rishingiz mumkin.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="catalog.html">Katalogni ko'rish</a>
+          <a class="btn-secondary" href="#haqida">Haqida</a>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <div class="img-box big">
+          <img src="Group 65.png" alt="Asosiy chexol banneri">
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-copy">
+        <h2>Home page filtr</h2>
+        <p>Brand va mahsulot turi bo'yicha saralab, kerakli mahsulotni tezroq toping.</p>
+      </div>
+
+      <div>
+        <div class="filter-group" id="brandFilters">
+          <button class="chip active" type="button" data-brand="all">Barchasi</button>
+          <button class="chip" type="button" data-brand="Apple">Apple</button>
+          <button class="chip" type="button" data-brand="Samsung">Samsung</button>
+          <button class="chip" type="button" data-brand="Xiaomi">Xiaomi</button>
+          <button class="chip" type="button" data-brand="Honor">Honor</button>
+          <button class="chip" type="button" data-brand="Huawei">Huawei</button>
+        </div>
+        <div class="filter-group" id="typeFilters" style="margin-top:10px;">
+          <button class="chip active" type="button" data-type="all">Hammasi</button>
+          <button class="chip" type="button" data-type="case">Chexollar</button>
+          <button class="chip" type="button" data-type="accessory">Aksessuarlar</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Chexollar</h2>
+    <section class="products" id="caseProducts"></section>
+
+    <h2 class="section-title">Aksessuarlar</h2>
+    <section class="products" id="accessoryProducts"></section>
+
+    <section class="banners">
+      <div class="banner">
+        <img src="Group 131.png" alt="Chegirmali mahsulotlar banneri">
+      </div>
+      <div class="banner">
+        <img src="Group 132.png" alt="Yangi mahsulotlar banneri">
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="info-box">
+        <h3>Tez yetkazib berish</h3>
+        <p>Toshkent bo'ylab tezkor yetkazib berish, viloyatlarga esa ishonchli jo'natmalar.</p>
+      </div>
+      <div class="info-box">
+        <h3>Sifat kafolati</h3>
+        <p>Har bir chexol material, qoplama va tikuv sifati bo'yicha tekshiruvdan o'tadi.</p>
+      </div>
+      <div class="info-box">
+        <h3>Modelga mos tanlov</h3>
+        <p>iPhone, Samsung, Xiaomi va boshqa qurilmalar uchun aniq o'lchamdagi variantlar mavjud.</p>
+      </div>
+      <div class="info-box">
+        <h3>Qo'llab-quvvatlash</h3>
+        <p>Tanlashda qiynalsangiz, operatorlar mos model va uslub bo'yicha yordam beradi.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer page-shell" id="haqida">
+    <div class="footer-top">
+      <div class="footer-about">
+        <h2>Haqida</h2>
+        <p>
+          iSharlotka sayti telefon chexollari va kundalik aksessuarlarni qulay topish uchun
+          yaratilgan. Bu yerda foydalanuvchi qurilmasiga mos mahsulotni qidiruv, filtr va katalog
+          orqali tez tanlaydi, chexollar esa telefonni zarba, tirnalish va changdan himoya qilish bilan
+          birga uslubni ham to'ldiradi.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Bo'limlar</h4>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="catalog.html">Katalog</a>
+        <a href="cart.html">Savat</a>
+        <a href="login.html">Kirish</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Kontaktlar</h4>
+        <a href="tel:+998901234567">+998 90 123 45 67</a>
+        <a href="mailto:hello@isharlotka.uz">hello@isharlotka.uz</a>
+        <a href="https://t.me/isharlotka" target="_blank" rel="noreferrer">Telegram: @isharlotka</a>
+        <a href="https://instagram.com/isharlotka.uz" target="_blank" rel="noreferrer">Instagram: @isharlotka.uz</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 iSharlotka. Barcha huquqlar himoyalangan.</span>
+      <span>Chexollar, kabellar va himoya aksessuarlari uchun zamonaviy do'kon.</span>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      items: [],
+      search: "",
+      brand: "all",
+      type: "all"
+    };
+
+    const homeSearch = document.getElementById("homeSearch");
+    const brandFilters = document.getElementById("brandFilters");
+    const typeFilters = document.getElementById("typeFilters");
+    const caseProducts = document.getElementById("caseProducts");
+    const accessoryProducts = document.getElementById("accessoryProducts");
+    fetch("https://69dcbf6d84f912a264041ae8.mockapi.io/projekt")
+      .then((res) => res.json())
+      .then((data) => {
+        state.items = data;
+        renderProducts();
+      })
+      .catch(() => {
+        caseProducts.innerHTML = "<div class='empty-state'>Mahsulotlarni yuklashda xatolik yuz berdi.</div>";
+        accessoryProducts.innerHTML = "";
+      });
+
+    homeSearch.addEventListener("input", (event) => {
+      state.search = event.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    brandFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-brand]");
+      if(!button){
+        return;
+      }
+
+      state.brand = button.dataset.brand;
+      setActiveButton(brandFilters, button);
+      renderProducts();
+    });
+
+    typeFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-type]");
+      if(!button){
+        return;
+      }
+
+      state.type = button.dataset.type;
+      setActiveButton(typeFilters, button);
+      renderProducts();
+    });
+
+    function setActiveButton(container, activeButton){
+      container.querySelectorAll(".chip").forEach((button) => {
+        button.classList.toggle("active", button === activeButton);
+      });
+    }
+
+    function renderProducts(){
+      const filtered = state.items.filter((item) => {
+        const brand = getBrand(item);
+        const type = getType(item);
+        const haystack = [item.name, brand, item.type].join(" ").toLowerCase();
+
+        const matchesSearch = !state.search || haystack.includes(state.search);
+        const matchesBrand = state.brand === "all" || brand === state.brand;
+        const matchesType = state.type === "all" || type === state.type;
+
+        return matchesSearch && matchesBrand && matchesType;
+      });
+
+      const cases = filtered.filter((item) => getType(item) === "case");
+      const accessories = filtered.filter((item) => getType(item) !== "case");
+
+      caseProducts.innerHTML = "";
+      accessoryProducts.innerHTML = "";
+
+      if(cases.length === 0){
+        caseProducts.innerHTML = "<div class='empty-state'>Chexollar topilmadi. Filtr yoki qidiruvni o'zgartirib ko'ring.</div>";
+      } else {
+        cases.forEach((item) => caseProducts.appendChild(createCard(item)));
+      }
+
+      if(accessories.length === 0){
+        accessoryProducts.innerHTML = "<div class='empty-state'>Aksessuarlar topilmadi. Boshqa filter bilan qayta urinib ko'ring.</div>";
+      } else {
+        accessories.forEach((item) => accessoryProducts.appendChild(createCard(item)));
+      }
+    }
+
+    function createCard(item){
+      const card = document.createElement("article");
+      card.className = "card";
+
+      card.innerHTML = `
+        <div class="badge">Top</div>
+        <div class="img-box">
+          <img src="${item.image}" alt="${item.name}">
+        </div>
+        <div class="meta">
+          <span>${getBrand(item)}</span>
+          <span>${getTypeLabel(item)}</span>
+        </div>
+        <h3 class="title">${item.name}</h3>
+        <p class="price">${formatPrice(item.price)} so'm</p>
+        <button type="button">Savatga</button>
+      `;
+
+      const button = card.querySelector("button");
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        addToCart(item);
+      });
+
+      card.addEventListener("click", () => {
+        window.location.href = "karta.html?id=" + item.id;
+      });
+
+      return card;
+    }
+
+    function getBrand(item){
+      if(item.brand){
+        return normalizeBrand(item.brand);
+      }
+
+      const name = (item.name || "").toLowerCase();
+      const knownBrands = ["apple", "samsung", "xiaomi", "honor", "huawei"];
+      const found = knownBrands.find((brand) => name.includes(brand));
+
+      return found ? normalizeBrand(found) : "Apple";
+    }
+
+    function normalizeBrand(value){
+      const map = {
+        apple: "Apple",
+        samsung: "Samsung",
+        xiaomi: "Xiaomi",
+        honor: "Honor",
+        huawei: "Huawei"
+      };
+
+      return map[String(value).toLowerCase()] || value;
+    }
+
+    function getType(item){
+      const rawType = String(item.type || "").toLowerCase();
+      return rawType === "case" ? "case" : "accessory";
+    }
+
+    function getTypeLabel(item){
+      return getType(item) === "case" ? "Chexol" : "Aksessuar";
+    }
+
+    function formatPrice(value){
+      return Number(value || 0).toLocaleString("uz-UZ");
+    }
+
+    function addToCart(item){
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find((cartItem) => String(cartItem.id) === String(item.id));
+
+      if(existing){
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price: Number(item.price),
+          image: item.image,
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal(){
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

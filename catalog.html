@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog | iSharlotka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="catalog-reference-page">
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <p>Mahsulot savatga qo'shildi.</p>
+      <button type="button" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+
+  <header class="catalog-topbar">
+    <div class="catalog-topbar__inner">
+      <a class="catalog-brand" href="index.html">
+        <span class="catalog-brand__name">iSharlotka</span>
+        <span class="catalog-brand__text">smartfon uchun individual aksessuarlar</span>
+      </a>
+
+      <label class="catalog-search" for="catalogSearch">
+        <input id="catalogSearch" type="text" placeholder="Mahsulot bo'yicha qidiring...">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </label>
+
+      <nav class="catalog-topnav">
+        <a href="catalog.html">Buyurtma holati</a>
+        <a href="#about">Biz haqimizda</a>
+      </nav>
+
+      <div class="catalog-actions">
+        <button class="theme-toggle theme-toggle-compact" data-theme-toggle type="button" aria-label="Temani almashtirish">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <span data-theme-label>Temnaya tema</span>
+        </button>
+        <a href="cart.html" aria-label="Savat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H7"></path>
+          </svg>
+        </a>
+        <button id="wishlistToggle" type="button" aria-label="Sevimlilar">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"></path>
+          </svg>
+        </button>
+        <a href="login.html" class="catalog-login">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M20 21a8 8 0 1 0-16 0"></path>
+            <circle cx="12" cy="8" r="4"></circle>
+          </svg>
+          <span>Kirish</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-layout">
+    <div class="catalog-breadcrumbs">
+      <a href="index.html">Bosh sahifa</a>
+      <span>/</span>
+      <span>Telefon uchun chexollar</span>
+    </div>
+
+    <section class="catalog-heading">
+      <div>
+        <h1>Telefon uchun chexollar</h1>
+        <p>Modelingizga mos himoya va dizaynni bir sahifada toping.</p>
+      </div>
+      <button class="catalog-model-btn" type="button">Modelni almashtirish</button>
+    </section>
+
+    <section class="catalog-category-strip" id="catalogCategoryStrip">
+      <button class="catalog-category-card active" type="button" data-type="all">
+        <span>Ommabop</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23edf3ff'/><rect x='62' y='18' width='96' height='108' rx='20' fill='%234967d8'/><rect x='76' y='34' width='68' height='76' rx='14' fill='%23ffffff' fill-opacity='0.18'/><circle cx='110' cy='88' r='18' fill='%23ffd66b'/><path d='M110 52l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z' fill='%23ffffff'/></svg>" alt="Ommabop chexollar">
+      </button>
+      <button class="catalog-category-card" type="button" data-type="case">
+        <span>Silikon</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23f4f7fb'/><rect x='68' y='16' width='84' height='110' rx='22' fill='%2396b39e'/><rect x='79' y='29' width='62' height='84' rx='16' fill='%23ffffff' fill-opacity='0.26'/><path d='M97 83c7-18 17-26 29-24 10 2 18 9 23 22-12-4-21-2-27 6-8 9-15 9-25-4z' fill='%23ffffff'/><circle cx='126' cy='48' r='10' fill='%23e6f0e8'/></svg>" alt="Silikon chexollar">
+      </button>
+      <button class="catalog-category-card" type="button" data-type="case">
+        <span>Yog'och uslub</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23faf5ec'/><rect x='68' y='16' width='84' height='110' rx='22' fill='%23b88652'/><rect x='79' y='27' width='62' height='88' rx='16' fill='%23d9b483'/><path d='M87 42c22 9 46 9 72 0M87 62c18 7 42 7 72 0M87 84c20 8 44 8 72 0' stroke='%23916437' stroke-width='4' stroke-linecap='round'/></svg>" alt="Yog'och uslubdagi chexollar">
+      </button>
+      <button class="catalog-category-card" type="button" data-type="case">
+        <span>Ismli</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23f3f0ff'/><rect x='68' y='16' width='84' height='110' rx='22' fill='%23353b48'/><rect x='80' y='28' width='60' height='86' rx='16' fill='%23ffffff' fill-opacity='0.08'/><text x='110' y='74' text-anchor='middle' font-family='Arial' font-size='26' font-weight='700' fill='%23ffffff'>AZIZ</text><text x='110' y='99' text-anchor='middle' font-family='Arial' font-size='14' fill='%23a7b8ff'>CASE</text></svg>" alt="Ismli chexollar">
+      </button>
+      <button class="catalog-category-card" type="button" data-type="accessory">
+        <span>Aksessuar</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23eefaf7'/><rect x='52' y='58' width='116' height='24' rx='12' fill='%2322a37a'/><rect x='154' y='54' width='28' height='32' rx='10' fill='%23187a5c'/><circle cx='74' cy='70' r='12' fill='%23ffffff' fill-opacity='0.3'/><path d='M52 70h-18' stroke='%2322a37a' stroke-width='8' stroke-linecap='round'/><path d='M182 70h10' stroke='%23187a5c' stroke-width='8' stroke-linecap='round'/></svg>" alt="Aksessuarlar">
+      </button>
+      <button class="catalog-category-card" type="button" data-type="accessory">
+        <span>AirPods</span>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' rx='24' fill='%23fff1f4'/><rect x='60' y='38' width='100' height='66' rx='24' fill='%23ffffff' stroke='%23f1c9d4' stroke-width='4'/><rect x='72' y='26' width='76' height='26' rx='12' fill='%23ffd3df'/><path d='M95 70v22M125 70v22' stroke='%23ff8cab' stroke-width='8' stroke-linecap='round'/><circle cx='95' cy='96' r='5' fill='%23ff8cab'/><circle cx='125' cy='96' r='5' fill='%23ff8cab'/></svg>" alt="AirPods g'iloflari">
+      </button>
+    </section>
+
+    <section class="catalog-toolbar">
+      <div class="catalog-found"><span id="catalogFoundCount">0</span> ta mahsulot topildi</div>
+      <div class="catalog-filter-row">
+        <div class="catalog-filter-set" id="catalogBrandFilters">
+          <button class="catalog-mini-chip active" type="button" data-brand="all">Barchasi</button>
+          <button class="catalog-mini-chip" type="button" data-brand="Apple">Apple</button>
+          <button class="catalog-mini-chip" type="button" data-brand="Samsung">Samsung</button>
+          <button class="catalog-mini-chip" type="button" data-brand="Xiaomi">Xiaomi</button>
+          <button class="catalog-mini-chip" type="button" data-brand="Honor">Honor</button>
+          <button class="catalog-mini-chip" type="button" data-brand="Huawei">Huawei</button>
+        </div>
+
+        <label class="catalog-sort">
+          <span>Saralash:</span>
+          <select id="catalogSort">
+            <option value="popular">Ommabop</option>
+            <option value="cheap">Arzonidan qimmatga</option>
+            <option value="expensive">Qimmatidan arzonga</option>
+            <option value="name">Nomi bo'yicha</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="catalog-grid" id="catalogProducts"></section>
+  </main>
+
+  <footer class="catalog-footer" id="about">
+    <div class="catalog-footer__main">
+      <div class="catalog-footer__brand">
+        <h2>iSharlotka</h2>
+        <p>
+          Biz zamonaviy telefon chexollari va individual dizaynli aksessuarlarni tayyorlaymiz.
+          Chexol qurilmangizni tirnalish, chang va yengil zarbalardan himoya qiladi, ko'rinishini esa yanada chiroyli qiladi.
+        </p>
+      </div>
+
+      <div class="catalog-footer__subscribe">
+        <p>Chegirmalar va yangi kolleksiyalar uchun obuna bo'ling</p>
+        <div class="catalog-subscribe-box">
+          <input type="email" placeholder="E-mail">
+          <button type="button">Obuna bo'lish</button>
+        </div>
+        <div class="catalog-payments">
+          <span>Uzcard</span>
+          <span>Humo</span>
+          <span>Payme</span>
+          <span>Click</span>
+          <span>Visa</span>
+        </div>
+      </div>
+
+      <div class="catalog-footer__contact">
+        <div class="catalog-socials">
+          <a href="mailto:hello@isharlotka.uz">Email</a>
+          <a href="https://t.me/isharlotka" target="_blank" rel="noreferrer">Telegram</a>
+          <a href="https://instagram.com/isharlotka.uz" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <a class="catalog-feedback-btn" href="tel:+998901234567">Bog'lanish</a>
+        <p class="catalog-footer__note">Qidirishga vaqt yo'qmi? Biz sizga mos chexolni tanlashda yordam beramiz.</p>
+      </div>
+    </div>
+
+    <div class="catalog-footer__brands">
+      <span>Apple</span>
+      <span>ASUS</span>
+      <span>Honor</span>
+      <span>HTC</span>
+      <span>Huawei</span>
+      <span>Lenovo</span>
+      <span>LG</span>
+      <span>Nokia</span>
+      <span>Samsung</span>
+      <span>Sony</span>
+      <span>Xiaomi</span>
+      <span>ZTE</span>
+      <span>Konstruktor</span>
+      <span>Biz haqimizda</span>
+    </div>
+
+    <div class="catalog-footer__bottom">
+      <span>&copy; 2026 iSharlotka. Smartfon uchun individual aksessuarlar do'koni.</span>
+      <span>Maxfiylik siyosati</span>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      items: [],
+      search: "",
+      brand: "all",
+      type: "all",
+      sort: "popular"
+    };
+
+    const catalogProducts = document.getElementById("catalogProducts");
+    const catalogFoundCount = document.getElementById("catalogFoundCount");
+    const catalogSearch = document.getElementById("catalogSearch");
+    const catalogBrandFilters = document.getElementById("catalogBrandFilters");
+    const catalogCategoryStrip = document.getElementById("catalogCategoryStrip");
+    const catalogSort = document.getElementById("catalogSort");
+    const wishlistToggle = document.getElementById("wishlistToggle");
+
+    wishlistToggle.addEventListener("click", () => {
+      wishlistToggle.classList.toggle("active");
+    });
+
+    fetch("https://69dcbf6d84f912a264041ae8.mockapi.io/projekt")
+      .then((res) => res.json())
+      .then((data) => {
+        state.items = data;
+        renderCatalog();
+      })
+      .catch(() => {
+        catalogProducts.innerHTML = "<div class='empty-state'>Mahsulotlarni yuklab bo'lmadi.</div>";
+      });
+
+    catalogSearch.addEventListener("input", (event) => {
+      state.search = event.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    catalogBrandFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-brand]");
+      if(!button){
+        return;
+      }
+
+      state.brand = button.dataset.brand;
+      setActiveButton(catalogBrandFilters, button, ".catalog-mini-chip");
+      renderCatalog();
+    });
+
+    catalogCategoryStrip.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-type]");
+      if(!button){
+        return;
+      }
+
+      state.type = button.dataset.type;
+      setActiveButton(catalogCategoryStrip, button, ".catalog-category-card");
+      renderCatalog();
+    });
+
+    catalogSort.addEventListener("change", (event) => {
+      state.sort = event.target.value;
+      renderCatalog();
+    });
+
+    function setActiveButton(container, activeButton, selector){
+      container.querySelectorAll(selector).forEach((button) => {
+        button.classList.toggle("active", button === activeButton);
+      });
+    }
+
+    function renderCatalog(){
+      const filtered = state.items
+        .filter((item) => {
+          const brand = getBrand(item);
+          const type = getType(item);
+          const searchValue = [item.name, brand, item.type].join(" ").toLowerCase();
+
+          const matchesSearch = !state.search || searchValue.includes(state.search);
+          const matchesBrand = state.brand === "all" || brand === state.brand;
+          const matchesType = state.type === "all" || type === state.type;
+
+          return matchesSearch && matchesBrand && matchesType;
+        })
+        .sort((a, b) => {
+          if(state.sort === "cheap"){
+            return Number(a.price) - Number(b.price);
+          }
+
+          if(state.sort === "expensive"){
+            return Number(b.price) - Number(a.price);
+          }
+
+          if(state.sort === "name"){
+            return String(a.name).localeCompare(String(b.name), "uz");
+          }
+
+          return Number(a.id) - Number(b.id);
+        });
+
+      catalogFoundCount.textContent = filtered.length;
+      catalogProducts.innerHTML = "";
+
+      if(filtered.length === 0){
+        catalogProducts.innerHTML = "<div class='empty-state'>Mos mahsulot topilmadi. Qidiruv yoki filtrni o'zgartirib ko'ring.</div>";
+        return;
+      }
+
+      filtered.forEach((item) => {
+        catalogProducts.appendChild(createCard(item));
+      });
+    }
+
+    function createCard(item){
+      const card = document.createElement("article");
+      card.className = "catalog-product-card";
+
+      const oldPrice = Math.round(Number(item.price || 0) * 1.18);
+
+      card.innerHTML = `
+        <button class="catalog-fav-btn" type="button" aria-label="Sevimlilar"></button>
+        <div class="catalog-discount">-18%</div>
+        <div class="catalog-product-image">
+          <img src="${item.image}" alt="${item.name}">
+        </div>
+        <h3>${item.name}</h3>
+        <p class="catalog-product-meta">${getBrand(item)}</p>
+        <p class="catalog-product-meta">${getTypeLabel(item)}</p>
+        <div class="catalog-price-row">
+          <strong>${formatPrice(item.price)} so'm</strong>
+          <span>${formatPrice(oldPrice)} so'm</span>
+        </div>
+        <div class="catalog-card-actions">
+          <button class="catalog-construct-btn" type="button">Savatga qo'shish</button>
+          <button class="catalog-cart-btn" type="button" aria-label="Savatga qo'shish">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H7"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+
+      const addButton = card.querySelector(".catalog-construct-btn");
+      const cartIconButton = card.querySelector(".catalog-cart-btn");
+      const favButton = card.querySelector(".catalog-fav-btn");
+
+      addButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        addToCart(item);
+      });
+
+      cartIconButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        addToCart(item);
+      });
+
+      favButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        favButton.classList.toggle("active");
+      });
+
+      card.addEventListener("click", () => {
+        window.location.href = "karta.html?id=" + item.id;
+      });
+
+      return card;
+    }
+
+    function getBrand(item){
+      if(item.brand){
+        return normalizeBrand(item.brand);
+      }
+
+      const name = (item.name || "").toLowerCase();
+      const knownBrands = ["apple", "samsung", "xiaomi", "honor", "huawei"];
+      const found = knownBrands.find((brand) => name.includes(brand));
+
+      return found ? normalizeBrand(found) : "Apple";
+    }
+
+    function normalizeBrand(value){
+      const map = {
+        apple: "Apple",
+        samsung: "Samsung",
+        xiaomi: "Xiaomi",
+        honor: "Honor",
+        huawei: "Huawei"
+      };
+
+      return map[String(value).toLowerCase()] || value;
+    }
+
+    function getType(item){
+      const rawType = String(item.type || "").toLowerCase();
+      return rawType === "case" ? "case" : "accessory";
+    }
+
+    function getTypeLabel(item){
+      return getType(item) === "case" ? "Silikon chexol" : "Aksessuar";
+    }
+
+    function formatPrice(value){
+      return Number(value || 0).toLocaleString("uz-UZ");
+    }
+
+    function addToCart(item){
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find((cartItem) => String(cartItem.id) === String(item.id));
+
+      if(existing){
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price: Number(item.price),
+          image: item.image,
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal(){
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>
